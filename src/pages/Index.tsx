@@ -80,10 +80,10 @@ const Index = () => {
   const after = ["Resumen diario de ventas.", "Ranking de vendedores.", "Leads calientes y abandonados detectados.", "Próximo contacto recomendado.", "Mensajes de seguimiento sugeridos.", "Métricas explicadas en lenguaje simple."];
 
   const flow = [
-    { title: "Detecta", text: "El copiloto identifica leads calientes, abandonados y oportunidades que necesitan acción hoy.", icon: MessageCircle },
-    { title: "Prioriza", text: "Ordena la agenda comercial según urgencia, etapa, interés y probabilidad de avance.", icon: ClipboardList },
-    { title: "Recomienda", text: "Sugiere próximo contacto, mensaje de seguimiento y argumento según la objeción detectada.", icon: CalendarDays },
-    { title: "Explica", text: "Resume métricas, ranking de vendedores y predicción de cierre en lenguaje simple.", icon: BadgeCheck },
+    { title: "Detecta", text: "El copiloto identifica leads calientes, abandonados y oportunidades que necesitan acción hoy según reglas de recencia y etapa del pipeline.", icon: MessageCircle },
+    { title: "Prioriza", text: "Ordena la agenda comercial según score, urgencia y etapa del lead.", icon: ClipboardList },
+    { title: "Recomienda", text: "Sugiere la próxima acción y un mensaje de seguimiento personalizado por nombre, vehículo y etapa.", icon: CalendarDays },
+    { title: "Explica", text: "Resume métricas, ranking de vendedores y actividad comercial en lenguaje simple.", icon: BadgeCheck },
   ];
 
   return (
@@ -98,9 +98,9 @@ const Index = () => {
               Vendé más autos con un CRM que te dice qué lead priorizar y qué hacer después.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-primary-foreground/86 md:text-xl">
-              Concessio centraliza tus leads y suma copilotos IA para resumir ventas, detectar oportunidades calientes, alertar leads abandonados y sugerir próximos contactos.
+              Concessio centraliza tus leads y suma copilotos comerciales que resumen la actividad diaria, detectan oportunidades por reglas inteligentes y sugieren la próxima acción para cada vendedor.
             </p>
-            <p className="mt-5 text-xl font-black text-secondary">Menos reportes manuales. Más decisiones comerciales asistidas por IA.</p>
+            <p className="mt-5 text-xl font-black text-secondary">Menos reportes manuales. Más decisiones comerciales concretas.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <PrimaryButton>Agendar demo</PrimaryButton>
               <SecondaryButton onClick={scrollToDemo}>Ver cómo funciona</SecondaryButton>
@@ -115,7 +115,7 @@ const Index = () => {
                   <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Copiloto comercial hoy</p>
                   <p className="text-2xl font-black">Resumen diario</p>
                 </div>
-                <span className="rounded-md bg-accent px-3 py-2 text-sm font-black text-accent-foreground">IA accionable</span>
+                <span className="rounded-md bg-accent px-3 py-2 text-sm font-black text-accent-foreground">Disponible hoy</span>
               </div>
               <div className="mt-5 grid gap-3">
                 {["6 leads calientes para contactar", "3 oportunidades sin respuesta", "Ranking de vendedores actualizado", "Próximo mensaje sugerido"].map((item, index) => (
@@ -195,14 +195,37 @@ const Index = () => {
 
       <section className="bg-primary px-6 py-24 text-primary-foreground lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center"><p className="mb-3 text-xs font-extrabold uppercase tracking-[0.22em] text-secondary">Diferenciadores</p><h2 className="text-3xl font-black leading-tight md:text-5xl">Copilotos comerciales para operar con más inteligencia.</h2></div>
+          <div className="mx-auto max-w-3xl text-center"><p className="mb-3 text-xs font-extrabold uppercase tracking-[0.22em] text-secondary">Diferenciadores</p><h2 className="text-3xl font-black leading-tight md:text-5xl">Copilotos comerciales que ya trabajan para tu equipo.</h2></div>
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             <FeatureCard icon={FileSpreadsheet} title="Resumen diario de ventas">El copiloto sintetiza actividad, leads nuevos, oportunidades calientes y pendientes críticos para arrancar el día con foco.</FeatureCard>
-            <FeatureCard icon={Gauge} title="Predicción y ranking">Visualizá vendedores, oportunidades con mayor probabilidad de cierre y desvíos comerciales sin armar reportes manuales.</FeatureCard>
-            <FeatureCard icon={Car} title="Leads calientes y abandonados">Detectá contactos con señales de compra y oportunidades que llevan demasiado tiempo sin una acción comercial.</FeatureCard>
-            <FeatureCard icon={ClipboardList} title="Mensajes y próximos pasos">Generá mensajes de seguimiento y recomendaciones de contacto según etapa, interés y objeción del cliente.</FeatureCard>
+            <FeatureCard icon={Gauge} title="Ranking y score de leads">Visualizá vendedores por actividad, ventas y conversión. Detectá leads con mayor score según etapa y recencia de contacto.</FeatureCard>
+            <FeatureCard icon={Car} title="Leads calientes y abandonados">El copiloto detecta contactos con señales de compra (score alto) y oportunidades activas sin contacto reciente.</FeatureCard>
+            <FeatureCard icon={ClipboardList} title="Mensajes y próximos pasos">Recibí mensajes de seguimiento sugeridos, personalizados por nombre, vehículo y etapa del lead, listos para enviar.</FeatureCard>
           </div>
           <p className="mt-8 text-center text-xl font-black text-secondary">Menos intuición aislada. Más acciones comerciales basadas en datos.</p>
+        </div>
+      </section>
+
+      <section className="bg-gradient-soft px-6 py-24 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeader eyebrow="Próximamente" title="La evolución de los copilotos en Concessio." subtitle="Funcionalidades en desarrollo que van a potenciar aún más la inteligencia comercial de tu equipo." />
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            <article className="relative rounded-lg border border-dashed border-border bg-panel p-6 shadow-panel opacity-80">
+              <span className="absolute right-4 top-4 rounded-md border border-border bg-muted px-2 py-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">Próximamente</span>
+              <h3 className="text-xl font-black text-foreground">Predicción de cierre</h3>
+              <p className="mt-3 leading-7 text-muted-foreground">Estimación de probabilidad de cierre por oportunidad usando historial de ventas y comportamiento del lead.</p>
+            </article>
+            <article className="relative rounded-lg border border-dashed border-border bg-panel p-6 shadow-panel opacity-80">
+              <span className="absolute right-4 top-4 rounded-md border border-border bg-muted px-2 py-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">Próximamente</span>
+              <h3 className="text-xl font-black text-foreground">Análisis de objeciones con IA</h3>
+              <p className="mt-3 leading-7 text-muted-foreground">Detección automática de objeciones frecuentes y sugerencias de respuesta basadas en casos similares.</p>
+            </article>
+            <article className="relative rounded-lg border border-dashed border-border bg-panel p-6 shadow-panel opacity-80">
+              <span className="absolute right-4 top-4 rounded-md border border-border bg-muted px-2 py-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">Próximamente</span>
+              <h3 className="text-xl font-black text-foreground">Mensajes redactados por LLM</h3>
+              <p className="mt-3 leading-7 text-muted-foreground">Generación de mensajes de seguimiento únicos y personalizados en tiempo real para cada cliente.</p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -210,11 +233,11 @@ const Index = () => {
         <div className="mx-auto max-w-7xl">
           <SectionHeader eyebrow="Beneficios por rol" title="Cada rol recibe ayuda concreta para vender y decidir mejor." />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            <FeatureCard icon={TrendingUp} title="Para gerencia">Resumen diario, ranking de vendedores, predicción de cierre y métricas explicadas en lenguaje simple para decidir sin esperar reportes.</FeatureCard>
+            <FeatureCard icon={TrendingUp} title="Para gerencia">Resumen diario, ranking de vendedores con métricas de actividad, ventas y revenue. Métricas explicadas en lenguaje simple para decidir sin esperar reportes.</FeatureCard>
             <FeatureCard icon={Users} title="Para supervisores">Alertas por baja actividad, leads abandonados y oportunidades sin próximo paso para intervenir antes de que se enfríen.</FeatureCard>
-            <FeatureCard icon={MessageCircle} title="Para vendedoras y vendedores">Prioridades claras, mensajes sugeridos, recordatorios inteligentes y recomendaciones para retomar cada conversación.</FeatureCard>
+            <FeatureCard icon={MessageCircle} title="Para vendedoras y vendedores">Prioridades claras según score, mensajes sugeridos personalizados y recomendaciones de la próxima acción para retomar cada conversación.</FeatureCard>
           </div>
-          <p className="mx-auto mt-8 max-w-3xl text-center text-xl font-black text-primary">La IA no reemplaza al equipo comercial. Le muestra dónde está la próxima oportunidad.</p>
+          <p className="mx-auto mt-8 max-w-3xl text-center text-xl font-black text-primary">Los copilotos no reemplazan al equipo comercial. Le muestran dónde está la próxima oportunidad.</p>
         </div>
       </section>
 
@@ -224,9 +247,9 @@ const Index = () => {
           <article className="rounded-lg border border-border bg-panel p-7 text-lg leading-8 text-muted-foreground shadow-panel">
             <p>María trabaja en ventas en una concesionaria con mucho movimiento.</p>
             <p className="mt-4">Antes, arrancaba el día revisando WhatsApp, buscando planillas y tratando de recordar a quién tenía que volver a llamar. Su supervisor recién veía los problemas cuando el lead ya se había enfriado.</p>
-            <p className="mt-4">Con Concessio, María empieza con un resumen del copiloto: leads calientes, seguimientos vencidos, objeciones frecuentes y mensajes listos para enviar.</p>
-            <p className="mt-4">Cuando un cliente duda por precio, el copiloto registra la objeción y sugiere un mensaje de seguimiento. Si una oportunidad queda quieta, alerta al supervisor antes de perderla.</p>
-            <p className="mt-4">Gerencia ve el ranking de vendedores, la predicción de cierre y una explicación simple de qué está frenando las ventas.</p>
+            <p className="mt-4">Con Concessio, María empieza con un resumen del copiloto: leads calientes con score alto, seguimientos vencidos y mensajes listos para enviar.</p>
+            <p className="mt-4">Cuando un cliente duda por precio, María anota la objeción y el CRM le sugiere un mensaje de seguimiento. Si una oportunidad queda quieta, alerta al supervisor antes de perderla.</p>
+            <p className="mt-4">Gerencia ve el ranking de vendedores, el resumen de actividad y una explicación simple de qué está frenando las ventas.</p>
             <p className="mt-6 rounded-md bg-primary p-5 text-xl font-black text-primary-foreground">María no vende más porque trabaja más. Vende más porque el CRM le muestra la próxima mejor acción.</p>
           </article>
         </div>
@@ -236,12 +259,12 @@ const Index = () => {
         <div className="mx-auto max-w-7xl">
           <SectionHeader eyebrow="ROI y resultados" title="Resultados esperados al convertir datos en acciones." subtitle="Impactos esperados al centralizar la operación comercial y sumar copilotos que priorizan, alertan y recomiendan próximos pasos." />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {["Menos leads sin seguimiento.", "Más velocidad para detectar oportunidades calientes.", "Mejor control de actividad comercial.", "Menos tiempo armando reportes manuales.", "Mensajes de seguimiento más consistentes.", "Mayor claridad sobre probabilidad de cierre."].map((metric) => (
+            {["Menos leads sin seguimiento.", "Más velocidad para detectar oportunidades calientes.", "Mejor control de actividad comercial.", "Menos tiempo armando reportes manuales.", "Mensajes de seguimiento más consistentes.", "Mayor claridad sobre actividad comercial y leads que necesitan atención."].map((metric) => (
               <div key={metric} className="rounded-lg border border-border bg-panel p-6 shadow-panel"><CheckCircle2 className="mb-4 h-6 w-6 text-accent" /><p className="text-lg font-black">{metric}</p></div>
             ))}
           </div>
           <p className="mx-auto mt-8 max-w-3xl text-center text-xl font-black text-primary">Si tu equipo ya genera demanda, Concessio ayuda a convertir señales comerciales en acciones concretas.</p>
-          <div className="mt-8 text-center"><PrimaryButton>Ver oportunidades de mejora con IA</PrimaryButton></div>
+          <div className="mt-8 text-center"><PrimaryButton>Ver oportunidades de mejora</PrimaryButton></div>
         </div>
       </section>
 
