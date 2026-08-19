@@ -15,12 +15,14 @@ import {
   Users,
 } from "lucide-react";
 
+const WHATSAPP_URL = "https://wa.me/5491160300788?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20Consessio";
+
 const scrollToDemo = () => {
   document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" });
 };
 
-const scrollToFinalCta = () => {
-  document.getElementById("agendar-demo")?.scrollIntoView({ behavior: "smooth" });
+const openWhatsApp = () => {
+  window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
 };
 
 type FeatureCardProps = {
@@ -31,7 +33,7 @@ type FeatureCardProps = {
 
 const PrimaryButton = ({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) => (
   <button
-    onClick={onClick ?? scrollToFinalCta}
+    onClick={onClick ?? openWhatsApp}
     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-secondary px-6 py-3 text-sm font-bold text-secondary-foreground shadow-panel transition hover:-translate-y-0.5 hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
   >
     {children}
@@ -102,10 +104,10 @@ const Index = () => {
             </p>
             <p className="mt-5 text-xl font-black text-secondary">Menos reportes manuales. Más decisiones comerciales concretas.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <PrimaryButton>Agendar demo</PrimaryButton>
+              <PrimaryButton>Consultar por WhatsApp</PrimaryButton>
               <SecondaryButton onClick={scrollToDemo}>Ver cómo funciona</SecondaryButton>
             </div>
-            <p className="mt-4 text-sm text-primary-foreground/70">Demo corta, sin compromiso. Te mostramos cómo los copilotos ayudan a gerencia, supervisores y vendedores.</p>
+            <p className="mt-4 text-sm text-primary-foreground/70">Respondemos en el día. Sin compromiso. Te mostramos cómo los copilotos ayudan a gerencia, supervisores y vendedores.</p>
           </div>
 
           <div className="rounded-lg border border-primary-foreground/18 bg-primary-foreground/10 p-4 shadow-panel backdrop-blur">
@@ -140,7 +142,7 @@ const Index = () => {
             <div className="space-y-5 text-lg leading-8 text-muted-foreground">
               <p>En una concesionaria típica, los leads llegan por WhatsApp, campañas, ferias, formularios y bases anteriores. El CRM puede guardarlos, pero el equipo igual necesita decidir a quién llamar, cuándo insistir y qué decir.</p>
               <p className="font-bold text-foreground">El problema no es solo la falta de orden. El problema es que las oportunidades se enfrían cuando el equipo no tiene prioridades, alertas y recomendaciones claras.</p>
-              <PrimaryButton>Quiero un CRM que recomiende acciones</PrimaryButton>
+              <PrimaryButton>Consultar por WhatsApp</PrimaryButton>
             </div>
             <div className="grid gap-3">
               {losses.map((loss) => (
@@ -189,7 +191,7 @@ const Index = () => {
               </article>
             ))}
           </div>
-          <div className="mt-10 text-center"><PrimaryButton>Agendar una demo de los copilotos</PrimaryButton></div>
+          <div className="mt-10 text-center"><PrimaryButton>Consultar por Consessio</PrimaryButton></div>
         </div>
       </section>
 
@@ -264,7 +266,7 @@ const Index = () => {
             ))}
           </div>
           <p className="mx-auto mt-8 max-w-3xl text-center text-xl font-black text-primary">Si tu equipo ya genera demanda, Concessio ayuda a convertir señales comerciales en acciones concretas.</p>
-          <div className="mt-8 text-center"><PrimaryButton>Ver oportunidades de mejora</PrimaryButton></div>
+          <div className="mt-8 text-center"><PrimaryButton>Consultar por Consessio</PrimaryButton></div>
         </div>
       </section>
 
@@ -282,16 +284,26 @@ const Index = () => {
 
       <section id="agendar-demo" className="px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.22em] text-secondary">Agendá una demo</p>
-          <h2 className="text-4xl font-black leading-tight text-foreground md:text-6xl">Probá un CRM que convierte tus datos comerciales en próximos pasos.</h2>
-          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">Agendá una demo y mirá cómo Concessio puede ordenar tus leads, explicar tus métricas y ayudar a tu equipo con copilotos IA para vender, seguir y decidir mejor.</p>
+          <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.22em] text-secondary">Consultá ahora</p>
+          <h2 className="text-4xl font-black leading-tight text-foreground md:text-6xl">Hablemos de cómo Concessio puede ordenar tus ventas.</h2>
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">Escribinos por WhatsApp y te mostramos cómo Concessio puede centralizar tus leads, explicar tus métricas y ayudar a tu equipo con copilotos IA para vender, seguir y decidir mejor.</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <PrimaryButton>Agendar demo</PrimaryButton>
-            <SecondaryButton onClick={scrollToDemo}>Quiero ver los copilotos en acción</SecondaryButton>
+            <PrimaryButton>Consultar por WhatsApp</PrimaryButton>
+            <SecondaryButton onClick={scrollToDemo}>Ver cómo funciona</SecondaryButton>
           </div>
-          <p className="mt-5 text-sm font-bold text-muted-foreground">Sin compromiso. Sin vueltas. En pocos minutos vas a ver si aplica para tu concesionaria.</p>
+          <p className="mt-5 text-sm font-bold text-muted-foreground">Respondemos en el día. Sin compromiso. En pocos minutos vas a ver si aplica para tu concesionaria.</p>
         </div>
       </section>
+
+      <footer className="border-t border-border/60 px-6 py-8 text-center text-sm text-muted-foreground lg:px-8">
+        <p>
+          Desarrollado por{" "}
+          <a href="#" className="font-semibold text-foreground hover:text-primary-glow transition-colors">
+            QL Software Studio
+          </a>
+          . Especialistas en sistemas de gestión para pymes.
+        </p>
+      </footer>
     </main>
   );
 };
