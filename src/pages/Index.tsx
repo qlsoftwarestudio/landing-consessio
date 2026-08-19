@@ -69,6 +69,61 @@ const FeatureCard = ({ icon: Icon, title, children }: FeatureCardProps) => (
   </article>
 );
 
+const openWhatsAppForPlan = (plan: string) => {
+  const message = encodeURIComponent(`Hola, quiero saber más sobre el plan ${plan} de Consessio`);
+  window.open(`https://wa.me/5491160300788?text=${message}`, "_blank", "noopener,noreferrer");
+};
+
+type PlanCardProps = {
+  name: string;
+  price: string;
+  description: string;
+  features: string[];
+  highlighted?: boolean;
+  cta: string;
+};
+
+const PlanCard = ({ name, price, description, features, highlighted, cta }: PlanCardProps) => (
+  <article
+    className={`relative flex flex-col rounded-lg border p-6 shadow-panel ${
+      highlighted
+        ? "border-secondary bg-panel ring-2 ring-secondary/30"
+        : "border-border bg-panel"
+    }`}
+  >
+    {highlighted ? (
+      <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-md bg-secondary px-3 py-1 text-xs font-black text-secondary-foreground">
+        Más popular
+      </span>
+    ) : null}
+    <h3 className="text-xl font-black text-foreground">{name}</h3>
+    <p className="mt-2 text-sm text-muted-foreground">{description}</p>
+    <div className="mt-5">
+      <span className="text-4xl font-black text-foreground">{price}</span>
+      <span className="text-sm text-muted-foreground">/mes</span>
+    </div>
+    <ul className="mt-6 flex-1 space-y-3">
+      {features.map((feature) => (
+        <li key={feature} className="flex items-start gap-3 text-sm text-muted-foreground">
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-secondary" />
+          <span>{feature}</span>
+        </li>
+      ))}
+    </ul>
+    <button
+      onClick={() => openWhatsAppForPlan(name)}
+      className={`mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-bold transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background ${
+        highlighted
+          ? "bg-secondary text-secondary-foreground shadow-panel hover:opacity-95"
+          : "border border-primary/20 bg-background text-primary hover:bg-muted"
+      }`}
+    >
+      {cta}
+      <ArrowRight className="h-4 w-4" />
+    </button>
+  </article>
+);
+
 const Index = () => {
   const losses = [
     "Leads cargados pero sin prioridad clara.",
@@ -86,6 +141,51 @@ const Index = () => {
     { title: "Prioriza", text: "Ordena la agenda comercial según score, urgencia y etapa del lead.", icon: ClipboardList },
     { title: "Recomienda", text: "Sugiere la próxima acción y un mensaje de seguimiento personalizado por nombre, vehículo y etapa.", icon: CalendarDays },
     { title: "Explica", text: "Resume métricas, ranking de vendedores y actividad comercial en lenguaje simple.", icon: BadgeCheck },
+  ];
+
+  const plans = [
+    {
+      name: "Starter",
+      price: "USD 250",
+      description: "Para concesionarios chicos que quieren dejar de depender de planillas.",
+      features: [
+        "CRM base con leads, stock y cotizaciones",
+        "2 usuarios",
+        "Resumen diario de ventas",
+        "Soporte por email",
+        "Actualizaciones mensuales",
+      ],
+      cta: "Consultar Starter",
+    },
+    {
+      name: "Pro",
+      price: "USD 600",
+      description: "Para concesionarios en crecimiento que necesitan visibilidad y control comercial.",
+      features: [
+        "Todo lo de Starter",
+        "Usuarios ilimitados",
+        "Copilotos comerciales",
+        "Ranking de vendedores y KPIs",
+        "Soporte prioritario",
+        "1 reunión mensual de optimización",
+      ],
+      highlighted: true,
+      cta: "Consultar Pro",
+    },
+    {
+      name: "Enterprise",
+      price: "USD 1.500+",
+      description: "Para grupos de concesionarios o procesos complejos que requieren integraciones.",
+      features: [
+        "Todo lo de Pro",
+        "Implementación a medida",
+        "Integraciones ERP / DMS / WhatsApp Business API",
+        "Copilotos avanzados personalizados",
+        "Soporte dedicado",
+        "SLA garantizado",
+      ],
+      cta: "Consultar Enterprise",
+    },
   ];
 
   return (
@@ -267,6 +367,18 @@ const Index = () => {
           </div>
           <p className="mx-auto mt-8 max-w-3xl text-center text-xl font-black text-primary">Si tu equipo ya genera demanda, Concessio ayuda a convertir señales comerciales en acciones concretas.</p>
           <div className="mt-8 text-center"><PrimaryButton>Consultar por Consessio</PrimaryButton></div>
+        </div>
+      </section>
+
+      <section id="planes" className="bg-gradient-soft px-6 py-24 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeader eyebrow="Planes" title="Inversión mensual para tu concesionario" subtitle="Implementación inicial + fee mensual. Sin sorpresas. Escribinos por WhatsApp y te damos el detalle exacto según tu operación." />
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {plans.map((plan) => (
+              <PlanCard key={plan.name} {...plan} />
+            ))}
+          </div>
+          <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-muted-foreground">Los precios son referenciales en dólares. El setup fee inicial se define según el tamaño de la operación y las integraciones requeridas.</p>
         </div>
       </section>
 
